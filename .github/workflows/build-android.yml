@@ -51,14 +51,19 @@ jobs:
             -validity 10000 \
             -dname "CN=Android Debug,O=Android,C=US"
 
-      - name: Export APK
+            - name: Export APK
         run: |
           mkdir -p build
+          mkdir -p ~/.config/godot
+
+          cat > ~/.config/godot/editor_settings-4.tres <<'EOF'
+          [gd_resource type="EditorSettings" format=3]
+
+          [resource]
+          export/android/debug_keystore = "/home/runner/.android/debug.keystore"
+          export/android/debug_keystore_user = "androiddebugkey"
+          export/android/debug_keystore_pass = "android"
+          EOF
+
           godot --headless --path . --editor --quit
           godot --headless --path . --export-debug "Android" build/WAR_GTR_RACING.apk
-
-      - name: Upload APK
-        uses: actions/upload-artifact@v4
-        with:
-          name: WAR-GTR-RACING-APK
-          path: build/WAR_GTR_RACING.apk
