@@ -244,7 +244,9 @@ func _draw_terrain() -> void:
 	if pts.size() >= 3:
 		draw_colored_polygon(pts, Color("273b32"))
 		var edge := PackedVector2Array()
-		for p in pts: if p.y < 750: edge.append(p)
+		for p in pts:
+			if p.y < 750:
+				edge.append(p)
 		if edge.size() > 1: draw_polyline(edge, Color("b0a078"), 7, true)
 	# rocks / grass marks
 	for i in range(0, 80):
@@ -278,7 +280,7 @@ func _draw_car() -> void:
 	if boost_time > 0: draw_colored_polygon(PackedVector2Array([body*Vector2(-86,0), body*Vector2(-130,-12), body*Vector2(-120,0), body*Vector2(-130,12)]), Color(1,0.55,0.1,0.85))
 
 func _draw_pickup(p: Dictionary) -> void:
-	var s: Vector2 = car_pos - Vector2(camera_x, 0)
+	var s: Vector2 = p.pos - Vector2(camera_x, 0)
 	if p.kind == "coin":
 		draw_circle(s, 15, Color("ffcf4c")); draw_circle(s, 10, Color("fff0a0")); draw_string(ThemeDB.fallback_font, s + Vector2(-4,5), "$", HORIZONTAL_ALIGNMENT_LEFT, -1, 16, Color("98611c"))
 	else:
