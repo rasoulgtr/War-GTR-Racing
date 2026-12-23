@@ -90,3 +90,11 @@ jobs:
 
           godot --headless --path . --editor --quit
           godot --headless --verbose --path . --export-debug "Android" build/WAR_GTR_RACING.apk
+
+      - name: Upload APK Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: WAR-GTR-RACING-APK
+          path: build/WAR_GTR_RACING.apk
+          if-no-files-found: error
+          retention-days: 30
