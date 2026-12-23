@@ -22,7 +22,7 @@ jobs:
       - name: Setup Android SDK
         uses: android-actions/setup-android@v4
         with:
-          packages: 'platform-tools platforms;android-33 build-tools;33.0.2'
+          packages: 'platform-tools platforms;android-33 build-tools;33.0.2 cmdline-tools;latest cmake;3.10.2.4988404 ndk;23.2.8568313'
 
       - name: Install Godot
         run: |
