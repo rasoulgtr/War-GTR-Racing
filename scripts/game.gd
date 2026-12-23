@@ -258,7 +258,7 @@ func _draw_car() -> void:
 	var body := Transform2D(car_angle, s)
 	# wheels
 	for off in [Vector2(-52, 18), Vector2(52, 18)]:
-		var wp := body * off
+		var wp: Vector2 = body * off
 		draw_circle(wp, 25, Color("11151d")); draw_circle(wp, 14, Color("66717b")); draw_circle(wp, 5, Color("c3cbd1"))
 		for k in range(6): draw_line(wp + Vector2.RIGHT.rotated(k*TAU/6)*15, wp + Vector2.RIGHT.rotated(k*TAU/6)*23, Color("202b34"), 3)
 	# armored body
@@ -278,7 +278,7 @@ func _draw_car() -> void:
 	if boost_time > 0: draw_colored_polygon(PackedVector2Array([body*Vector2(-86,0), body*Vector2(-130,-12), body*Vector2(-120,0), body*Vector2(-130,12)]), Color(1,0.55,0.1,0.85))
 
 func _draw_pickup(p: Dictionary) -> void:
-	var s := p.pos - Vector2(camera_x, 0)
+	var s: Vector2 = car_pos - Vector2(camera_x, 0)
 	if p.kind == "coin":
 		draw_circle(s, 15, Color("ffcf4c")); draw_circle(s, 10, Color("fff0a0")); draw_string(ThemeDB.fallback_font, s + Vector2(-4,5), "$", HORIZONTAL_ALIGNMENT_LEFT, -1, 16, Color("98611c"))
 	else:
