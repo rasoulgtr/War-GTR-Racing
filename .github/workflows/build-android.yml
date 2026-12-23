@@ -1,20 +1,51 @@
 name: Build WAR GTR RACING APK
+
 on:
   workflow_dispatch:
   push:
     branches: [ main ]
+
 jobs:
   build:
     runs-on: ubuntu-latest
-    container:
-      image: barichello/godot-ci:4.2.2
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install Android SDK packages
+        run: sdkmanager "platform-tools" "platforms;android-33" "build-tools;33.0.2"
+
+      - name: Download Godot 4.2.2 and export templates
+        run: |
+          wget -q https://github.com/godotengine/godot/releases/download/4.2.2-stable/Godot_v4.2.2-stable_linux.x86_64.zip -O godot.zip
+          unzip -q godot.zip -d godot-bin
+          sudo install godot-bin/Godot_v4.2.2-stable_linux.x86_64 /usr/local/bin/godot
+          wget -q https://github.com/godotengine/godot/releases/download/4.2.2-stable/Godot_v4.2.2-stable_export_templates.tpz -O templates.tpz
+          mkdir -p "$HOME/.local/share/godot/export_templates/4.2.2.stable"
+          unzip -q templates.tpz -d templates-unpacked
+          cp templates-unpacked/templates/android_debug.apk "$HOME/.local/share/godot/export_templates/4.2.2.stable/"
+          cp templates-unpacked/templates/android_release.apk "$HOME/.local/share/godot/export_templates/4.2.2.stable/"
+
+      - name: Import project
+        run: godot --headless --editor --path . --quit
+
       - name: Build Android APK
+        env:
+          ANDROID_HOME: ${{ env.ANDROID_HOME }}
+          ANDROID_SDK_ROOT: ${{ env.ANDROID_HOME }}
         run: |
           mkdir -p build
           godot --headless --verbose --path . --export-debug "Android" build/War_GTR_Racing.apk
+
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
