@@ -77,4 +77,4 @@ jobs:
           EOF
 
           godot --headless --path . --editor --quit
-          godot --headless --path . --export-debug "Android" build/WAR_GTR_RACING.apk
+          godot --headless --verbose --path . --export-debug "Android" build/WAR_GTR_RACING.apk
