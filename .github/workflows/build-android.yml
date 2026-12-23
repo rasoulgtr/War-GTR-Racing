@@ -50,7 +50,16 @@ jobs:
             -keysize 2048 \
             -validity 10000 \
             -dname "CN=Android Debug,O=Android,C=US"
-
+          
+      - name: Check Android Export Preset
+        run: |
+          echo "Checking export preset..."
+          cat export_presets.cfg
+          echo "Checking SDK..."
+          ls -la "$ANDROID_HOME"
+          echo "Checking keystore..."
+          ls -la ~/.android/debug.keystore
+      
       - name: Export APK
         run: |
           mkdir -p build
