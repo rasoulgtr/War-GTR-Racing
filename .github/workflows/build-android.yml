@@ -59,7 +59,19 @@ jobs:
           ls -la "$ANDROID_HOME"
           echo "Checking keystore..."
           ls -la ~/.android/debug.keystore
-      
+          
+      - name: Diagnose Android Setup
+        run: |
+          echo "=== EXPORT TEMPLATES ==="
+          ls -lah ~/.local/share/godot/export_templates/4.2.2.stable/
+          echo "=== ANDROID SDK ==="
+          echo "$ANDROID_HOME"
+          ls -lah "$ANDROID_HOME/build-tools/"
+          echo "=== JAVA ==="
+          java -version
+          echo "=== KEYSTORE ==="
+          ls -lah ~/.android/debug.keystore
+          
       - name: Export APK
         run: |
           mkdir -p build
