@@ -1,0 +1,10 @@
+WAR GTR RACING - Android APK build
+
+1) Create a NEW empty GitHub repository named War-GTR-Racing.
+2) Upload ALL files and folders from this ZIP to the repository root (not the ZIP itself).
+3) Open the Actions tab. If GitHub asks, enable Actions.
+4) Select "Build WAR GTR RACING APK" and press "Run workflow" (or push to main).
+5) When the run turns green, open it and download the "War-GTR-Racing-APK" artifact.
+6) Extract the downloaded ZIP on your phone and install War_GTR_Racing.apk.
+
+This produces a debug-signed APK for direct testing, not a Play Store release.
