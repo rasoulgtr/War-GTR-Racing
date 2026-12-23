@@ -51,7 +51,7 @@ jobs:
             -validity 10000 \
             -dname "CN=Android Debug,O=Android,C=US"
 
-            - name: Export APK
+      - name: Export APK
         run: |
           mkdir -p build
           mkdir -p ~/.config/godot
